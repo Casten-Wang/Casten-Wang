@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="100%" role="img" aria-label="Casten Wang — ML Systems, Heterogeneous Inference, GPU and NPU Kernels">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090C15"/>
+      <stop offset="55%" stop-color="#0D1220"/>
+      <stop offset="100%" stop-color="#0A101D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#C026D3"/>
+      <stop offset="100%" stop-color="#64FFDA"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B2D6E" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#252F48" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1E4E52" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="78%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="90%" cy="76%" r="42%">
+      <stop offset="0%" stop-color="#64FFDA" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#64FFDA" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#94A3B8" stroke-width="0.6" stroke-opacity="0.06"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="898" height="246" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card Surface -->
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="898" height="246" fill="url(#bg)"/>
+    <rect x="1" y="1" width="898" height="246" fill="url(#grid)"/>
+    <rect x="1" y="1" width="898" height="246" fill="url(#glowViolet)"/>
+    <rect x="1" y="1" width="898" height="246" fill="url(#glowCyan)"/>
+    <!-- Top Spectrum Accent Bar -->
+    <rect x="1" y="1" width="898" height="3" fill="url(#accent)"/>
+  </g>
+  <rect x="1" y="1" width="898" height="246" rx="16" fill="none" stroke="url(#cardStroke)" stroke-width="1.5"/>
+
+  <!-- Right-side Silicon / Kernel Pipeline Schematic (x: 668..856) -->
+  <g opacity="0.88">
+    <!-- Outer Die Frame -->
+    <rect x="668" y="32" width="188" height="140" rx="10" fill="#070A12" fill-opacity="0.72" stroke="#232D45" stroke-width="1"/>
+    <text x="762" y="50" fill="#64748B" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.6" text-anchor="middle">KERNEL · MEMORY HIERARCHY</text>
+
+    <!-- Compute Tile Grid (Tensor / Warp Lanes) -->
+    <g fill="#7C3AED" fill-opacity="0.22" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="0.8">
+      <rect x="682" y="60" width="35" height="20" rx="3"/>
+      <rect x="723" y="60" width="35" height="20" rx="3"/>
+      <rect x="764" y="60" width="35" height="20" rx="3"/>
+      <rect x="805" y="60" width="37" height="20" rx="3" fill="#64FFDA" fill-opacity="0.16" stroke="#64FFDA" stroke-opacity="0.55"/>
+    </g>
+    <g fill="#CBD5E1" font-size="8.5" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">
+      <text x="699.5" y="73">BF16</text>
+      <text x="740.5" y="73">FP8</text>
+      <text x="781.5" y="73">INT8</text>
+      <text x="823.5" y="73" fill="#64FFDA">Q4_K</text>
+    </g>
+
+    <!-- Interconnect Bus Lines -->
+    <g stroke="#475569" stroke-width="1" stroke-dasharray="2 2">
+      <line x1="699.5" y1="80" x2="699.5" y2="96"/>
+      <line x1="740.5" y1="80" x2="740.5" y2="96"/>
+      <line x1="781.5" y1="80" x2="781.5" y2="96"/>
+      <line x1="823.5" y1="80" x2="823.5" y2="96"/>
+    </g>
+
+    <!-- Shared Memory / SRAM Bar -->
+    <rect x="682" y="96" width="160" height="22" rx="4" fill="#111827" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9"/>
+    <text x="762" y="110" fill="#93C5FD" font-size="8.5" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">SRAM / REGISTERS · ZERO-COPY</text>
+
+    <!-- Roofline / Throughput Spark Bars -->
+    <g transform="translate(682, 128)">
+      <rect x="0"   y="18" width="19" height="12" rx="2" fill="#7C3AED" fill-opacity="0.45"/>
+      <rect x="25"  y="13" width="19" height="17" rx="2" fill="#8B5CF6" fill-opacity="0.55"/>
+      <rect x="50"  y="9"  width="19" height="21" rx="2" fill="#A855F7" fill-opacity="0.65"/>
+      <rect x="75"  y="5"  width="19" height="25" rx="2" fill="#C026D3" fill-opacity="0.72"/>
+      <rect x="100" y="2"  width="19" height="28" rx="2" fill="#22D3EE" fill-opacity="0.78"/>
+      <rect x="125" y="0"  width="35" height="30" rx="2" fill="#64FFDA" fill-opacity="0.88"/>
+      <text x="142.5" y="19" fill="#061018" font-size="8.5" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">MAX</text>
+    </g>
+  </g>
+
+  <!-- Left-side Eyebrow Pill -->
+  <rect x="42" y="28" width="314" height="26" rx="13" fill="#121829" stroke="#2A3550" stroke-width="1"/>
+  <circle cx="58" cy="41" r="4" fill="#64FFDA">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="71" y="45" fill="#A78BFA" font-size="11" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.9">ML SYSTEMS · EDGE INFERENCE · USTC</text>
+
+  <!-- Main Name & Subtitle -->
+  <text x="42" y="100" fill="#F8FAFC" font-size="38" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" letter-spacing="-0.6">Casten Wang</text>
+
+  <text x="42" y="131" fill="#CBD5E1" font-size="16" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Rust-Native Inference Runtimes &amp; Heterogeneous GPU / NPU Kernels</text>
+
+  <text x="42" y="159" fill="#94A3B8" font-size="13.5" font-style="italic" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">"Move with the momentum, seek the realms unreached, build AGI."</text>
+
+  <!-- Bottom Pipeline Terminal Strip -->
+  <rect x="42" y="188" width="814" height="36" rx="8" fill="#06080F" stroke="#1E273B" stroke-width="1"/>
+  <text x="58" y="210" font-size="12" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace">
+    <tspan fill="#A78BFA" font-weight="700">❯</tspan>
+    <tspan fill="#E2E8F0"> profile </tspan>
+    <tspan fill="#64748B">→</tspan>
+    <tspan fill="#E2E8F0"> isolate </tspan>
+    <tspan fill="#64748B">→</tspan>
+    <tspan fill="#E2E8F0"> optimize </tspan>
+    <tspan fill="#64748B">→</tspan>
+    <tspan fill="#E2E8F0"> verify parity </tspan>
+    <tspan fill="#64748B">→</tspan>
+    <tspan fill="#64FFDA" font-weight="600"> benchmark</tspan>
+  </text>
+  <text x="840" y="210" fill="#94A3B8" font-size="11.5" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" text-anchor="end">
+    <tspan fill="#64FFDA">CUDA</tspan>
+    <tspan fill="#475569"> · </tspan>
+    <tspan fill="#C084FC">ROCm</tspan>
+    <tspan fill="#475569"> · </tspan>
+    <tspan fill="#38BDF8">Hexagon HTP</tspan>
+  </text>
+</svg>
